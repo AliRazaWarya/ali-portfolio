@@ -20,7 +20,7 @@ export const profile = {
   summary:
     "A specialized Computing student and Data Scientist with a strong foundation in Deep Learning, LLMs, and full-stack web development. Expert in data analytics and web scraping, with a proven ability to build advanced CNN models, OCR systems, and automated data pipelines. Six years of operations leadership in retail and events bridge the gap between technical build and business execution.",
   photo: `${assetBase}profile.jpg`, // drop your photo in /public as profile.jpg
-  resumeFile: "/Ali_Raza_CV.pdf", // drop your CV PDF in /public with this name
+  resumeFile: `${assetBase}Ali_Raza_CV.pdf`, // drop your CV PDF in /public with this name
 
   social: {
     github: "https://github.com/AliRazaWarya",
@@ -194,7 +194,15 @@ export const profile = {
         "A professional, responsive website designed and shipped for a software house.",
       tags: ["Web Design", "Responsive"],
       image: `${assetBase}projects/softwarehouse.jpg`,
-      link: "https://programmerden1214.web.app/",
+      link: "https://programmers-den.vercel.app/",
+    },
+    {
+      title: "Royal Palace Marquee",
+      description:
+        "Built a responsive web application for Royal Palace Marquee.",
+      tags: ["Web Development", "Responsive"],
+      image: `${assetBase}projects/marquee.jpg`,
+      link: "https://royal-palace-marquee.vercel.app/",
     },
   ],
 
@@ -219,6 +227,20 @@ export const profile = {
       period: "2025 – 2026 · 1 year",
       description:
         "Completed a year-long internship in AI & ML fundamentals, focused on data preprocessing, model training, and optimization.",
+    },
+    {
+      role: "Supervisor, NAVTTC Program",
+      company: "Al Islah Institute, Muzaffargarh",
+      period: "Sep 2026 – Dec 2026",
+      description:
+        "Supervised the NAVTTC program at the institute, overseeing day-to-day training activities and coordination.",
+    },
+    {
+      role: "Home Tutor",
+      company: "Home Tuition, Muzaffargarh",
+      period: "Present",
+      description:
+        "Providing one-on-one home tuition to students, preparing lessons and tracking student progress.",
     },
   ],
 

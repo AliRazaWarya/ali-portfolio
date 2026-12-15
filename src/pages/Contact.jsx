@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin, FaXTwitter, FaKaggle, FaInstagram } from "react-i
 import { HiOutlineMail, HiOutlineLocationMarker } from "react-icons/hi";
 import { FiSend } from "react-icons/fi";
 
-const FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/alirazawarya7172@gmail.com";
 const assetBase = import.meta.env.BASE_URL;
 
 const socials = [
@@ -25,13 +25,19 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
     const form = e.target;
+    const formData = new FormData(form);
+    const subject = formData.get("subject");
+    formData.append("_subject", subject ? `Portfolio Contact: ${subject}` : "New Message from Portfolio");
+    formData.append("_template", "table");
+
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        body: new FormData(form),
+        body: formData,
         headers: { Accept: "application/json" },
       });
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === true || data.success === "true")) {
         setStatus("sent");
         form.reset();
       } else {
@@ -73,7 +79,7 @@ export default function Contact() {
               Have a project in mind or just want to say hi? I'd love to hear from you.
             </p>
 
-            <div className="space-y-5">
+            <div className="flex flex-col gap-5">
               {socials.map((s) => {
                 const content = (
                   <div className="flex items-center gap-4 group">
@@ -89,7 +95,13 @@ export default function Contact() {
                   </div>
                 );
                 return s.href ? (
-                  <a key={s.key} href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                  <a
+                    key={s.key}
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="block"
+                  >
                     {content}
                   </a>
                 ) : (
