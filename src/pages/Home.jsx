@@ -91,6 +91,12 @@ export default function Home() {
                 Hi, I'm
                 <br />
                 <span className="text-gradient">{profile.name}</span>
+                <span
+                  className="block mt-2 text-lg sm:text-xl lg:text-2xl font-medium tracking-normal"
+                  style={{ color: "var(--accent-light)" }}
+                >
+                  (Ali Raza Warya)
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
